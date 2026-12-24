@@ -1,0 +1,299 @@
+# Teams for Pumpkin. Run /pteamsadmin reload after editing.
+#
+# Text takes &-codes (&a, &l, &r ...), hex colours (&#FF8A3D) and gradients
+# (<gradient:#FF8A3D:#FFD36B>text</gradient>). {accent} stands for the colour below, {color} for the
+# team's colour. Any key left out of this file keeps its default, so a short file is fine.
+
+accent = "&#FF8A3D"
+
+[teams]
+# At most 21, which is what fits in the menu.
+max_members = 8
+name_min_length = 3
+name_max_length = 16
+# white gray dark_gray black red dark_red gold yellow green dark_green aqua dark_aqua blue dark_blue
+# light_purple dark_purple
+default_color = "aqua"
+# Whether members of a new team can hurt each other. Officers change it per team.
+default_friendly_fire = false
+invite_expiry_seconds = 300
+# Players with pteams:bypass.warmup teleport straight away.
+home_warmup_seconds = 3
+cancel_home_on_move = true
+
+[nametags]
+# Shows the team before members' names, above their heads and in the tab list.
+enabled = true
+prefix = "&8[{color}{team}&8] "
+# Colours the name itself in the team's colour as well.
+color_names = false
+
+[chat]
+format = "{color}&l{team} &8» {role_icon}&f{player}&7: &f{message}"
+# What admins with /pteamsadmin spy turned on see from other teams.
+spy_format = "&8[Spy] {color}{team} &8» &7{player}: &7{message}"
+
+[roles]
+leader = "&6Leader"
+officer = "&eOfficer"
+member = "&7Member"
+leader_icon = "&6★ "
+officer_icon = "&e✦ "
+member_icon = ""
+
+# A sound is a sound id. Leave the name empty for silence.
+[sounds]
+open = { name = "minecraft:ui.button.click", volume = 0.4, pitch = 1.2 }
+success = { name = "minecraft:entity.experience_orb.pickup", volume = 0.7, pitch = 1.1 }
+error = { name = "minecraft:block.note_block.bass", volume = 0.7, pitch = 0.6 }
+invite = { name = "minecraft:block.note_block.pling", volume = 0.8, pitch = 1.4 }
+countdown = { name = "minecraft:block.note_block.hat", volume = 0.6, pitch = 1.5 }
+teleport = { name = "minecraft:entity.enderman.teleport", volume = 0.7, pitch = 1.0 }
+
+[messages]
+prefix = "<gradient:#FF8A3D:#FFD36B>&lᴛᴇᴀᴍꜱ</gradient> &8» &7"
+players_only = "&cOnly players can do that."
+no_permission = "&cYour role in the team cannot do that."
+not_in_team = "&cYou are not in a team. Start one with &f/pteams create <name>&c."
+already_in_team = "&cYou are already in a team. Leave it first."
+target_in_team = "&f{player} &cis already in a team."
+name_taken = "&cA team called &f{team} &calready exists."
+bad_name = "&cTeam names are {min} to {max} letters, numbers or _."
+team_full = "&cThat team is full. Teams have at most {max} members."
+not_member = "&f{player} &cis not in your team."
+cannot_target_self = "&cYou cannot do that to yourself."
+outranks = "&cYou can only do that to members below your role."
+already_officer = "&f{player} &cis already an officer. Use &f/pteams transfer &cto make them leader."
+already_member = "&f{player} &cis already a member."
+leader_must_transfer = "&cYou lead this team. Hand it over with &f/pteams transfer <player>&c, or disband it."
+team_not_found = "&cThere is no team called &f{team}&c."
+player_not_found = "&cNo player called &f{player} &cis online."
+no_invite = "&cYou have no invite from &f{team}&c."
+no_invites = "&cYou have no invites."
+already_invited = "&f{player} &calready has an invite from your team."
+unknown_color = "&cUnknown colour. Choose from: &f{colors}"
+created = "&aYou started {color}{team}&a! Invite players with &f/pteams invite <player>&a."
+invite_sent = "&aInvited &f{player}&a. The invite lasts {minutes} minutes."
+invite_team = "&f{actor} &7invited &f{player} &7to the team."
+invite_received = "&f{player} &7invited you to join {color}&l{team}&7."
+invite_accept_button = "&a&l[ACCEPT]"
+invite_deny_button = "&c&l[DENY]"
+invite_accept_hover = "&7Join {color}{team}"
+invite_deny_hover = "&7Turn down the invite"
+invite_denied = "&7You turned down the invite from {color}{team}&7."
+invite_denied_team = "&f{player} &7turned down the invite."
+joined = "&aYou joined {color}{team}&a!"
+member_joined = "&f{player} &ajoined the team!"
+left = "&7You left {color}{team}&7."
+member_left = "&f{player} &7left the team."
+kicked = "&cYou were kicked from {color}{team}&c."
+member_kicked = "&f{player} &7was kicked by &f{actor}&7."
+role_changed = "&f{player} &7is now {role}&7."
+transferred = "&f{player} &7now leads the team."
+disbanded = "{color}{team} &cwas disbanded by &f{actor}&c."
+renamed = "&7The team is now called {color}{team}&7."
+color_changed = "&7Team colour changed to {color}{color_name}&7."
+friendly_fire_on = "&f{actor} &7turned friendly fire &cON&7. Members can hurt each other."
+friendly_fire_off = "&f{actor} &7turned friendly fire &aOFF&7."
+home_set = "&f{actor} &aset the team home."
+home_deleted = "&f{actor} &7removed the team home."
+no_home = "&cYour team has no home yet. Officers set one with &f/pteams sethome&c."
+home_world_missing = "&cThe world of the team home is not loaded."
+home_warmup = "&7Teleporting to the team home in &f{seconds}&7..."
+home_moved = "&cTeleport cancelled because you moved."
+home_pending = "&cYou are already on your way."
+home_teleported = "&aWelcome to the team home."
+chat_on = "&7Team chat &aON&7. Your messages now go to your team only."
+chat_off = "&7Team chat &cOFF&7. Your messages go to everyone."
+spy_on = "&7Team chat spy &aON&7."
+spy_off = "&7Team chat spy &cOFF&7."
+reloaded = "&aConfig reloaded."
+reload_failed = "&cKept the old config: {error}"
+admin_disbanded = "&7Disbanded {color}{team}&7."
+state_on = "&cON"
+state_off = "&aOFF"
+home_yes = "&aSet"
+home_no = "&cNot set"
+info = """
+&8&m                                        &r
+ {color}&l{team}
+ &7Leader &8» &f{leader}
+ &7Members &8» &f{count}&7/&f{max} &8({online} online)
+ &7Friendly fire &8» {friendly_fire}
+ &7Home &8» {home}
+ &7Founded &8» &f{created}
+ &7Roster &8» {roster}
+&8&m                                        &r"""
+list_header = "&7Teams &8({count})&7:"
+list_entry = "&8• {color}{team} &7{count} members, led by &f{leader}"
+list_empty = "&7There are no teams yet."
+help = """
+&8&m                                        &r
+ {accent}&lᴛᴇᴀᴍꜱ &7commands
+ &f/pteams &8» &7open the team menu
+ &f/pteams create <name> &8» &7start a team
+ &f/pteams invite <player> &8» &7invite a player
+ &f/pteams accept|deny [team] &8» &7answer an invite
+ &f/pteams home &8» &7go to the team home
+ &f/pteams sethome|delhome &8» &7set or remove it
+ &f/pteams chat &8» &7toggle team chat, or &f/ptc <message>
+ &f/pteams kick|promote|demote <player>
+ &f/pteams transfer <player> &8» &7hand over the team
+ &f/pteams friendlyfire &8» &7toggle friendly fire
+ &f/pteams color <colour> &8» &7change the team colour
+ &f/pteams rename <name> &8» &7rename the team
+ &f/pteams info [team] &8» &7about a team
+ &f/pteams list &8» &7all teams
+ &f/pteams leave|disband
+&8&m                                        &r"""
+
+# Everything in the chest menus. Several lines in a lore are separated by \n or written as a """ block.
+[menu]
+title_main = "{accent}&lᴛᴇᴀᴍ &8» {color}&l{team}"
+title_none = "{accent}&lᴛᴇᴀᴍꜱ"
+title_member = "{accent}&lᴍᴇᴍʙᴇʀ &8» &8{player}"
+title_invite = "{accent}&lɪɴᴠɪᴛᴇ ᴀ ᴘʟᴀʏᴇʀ"
+title_colors = "{accent}&lᴛᴇᴀᴍ ᴄᴏʟᴏᴜʀ"
+title_confirm = "&c&lᴀʀᴇ ʏᴏᴜ ꜱᴜʀᴇ?"
+
+info_name = "{color}&l{team}"
+info_lore = """
+&7Leader &8» &f{leader}
+&7Members &8» &f{count}&7/&f{max} &8({online} online)
+&7Friendly fire &8» {friendly_fire}
+&7Founded &8» &f{created}"""
+
+member_name = "{role_icon}&f{player}"
+member_lore = """
+&7Role &8» {role}
+&7Status &8» {status}
+&7Joined &8» &f{joined}"""
+member_manage = "\n{accent}» Click to manage"
+status_online = "&aOnline"
+status_offline = "&cOffline"
+empty_slot_name = "&7Empty slot"
+empty_slot_lore = "&8Officers can invite players."
+empty_slot_lore_invite = "{accent}» Click to invite a player"
+
+home_name = "{accent}&lᴛᴇᴀᴍ ʜᴏᴍᴇ"
+home_lore_set = """
+&7{world} &8» &f{x}, {y}, {z}
+
+{accent}» Left-click &7to teleport"""
+home_lore_unset = "&7No home set yet."
+home_lore_manage = """
+{accent}» Right-click &7to set it here
+{accent}» Shift + right-click &7to remove it"""
+
+friendly_fire_name = "{accent}&lꜰʀɪᴇɴᴅʟʏ ꜰɪʀᴇ"
+friendly_fire_lore = """
+&7Currently {friendly_fire}
+&7While off, members cannot hurt each other."""
+friendly_fire_manage = "\n{accent}» Click to toggle"
+
+chat_name = "{accent}&lᴛᴇᴀᴍ ᴄʜᴀᴛ"
+chat_lore = """
+&7Currently {state}
+&7Or send a single message with &f/ptc <message>
+
+{accent}» Click to toggle"""
+chat_state_on = "&aON"
+chat_state_off = "&cOFF"
+
+invite_name = "{accent}&lɪɴᴠɪᴛᴇ"
+invite_lore = """
+&7Invite an online player.
+
+{accent}» Click to choose"""
+
+color_name = "{accent}&lᴛᴇᴀᴍ ᴄᴏʟᴏᴜʀ"
+color_lore = """
+&7Currently {color}{color_name}
+&7Shown on name tags and in team chat.
+
+{accent}» Click to change"""
+
+leave_name = "&c&lʟᴇᴀᴠᴇ ᴛᴇᴀᴍ"
+leave_lore = "&7Leave {color}{team}&7."
+disband_name = "&4&lᴅɪꜱʙᴀɴᴅ ᴛᴇᴀᴍ"
+disband_lore = """
+&7Deletes the team for everyone.
+&cThis cannot be undone."""
+
+close_name = "&c&lᴄʟᴏꜱᴇ"
+back_name = "&7&lʙᴀᴄᴋ"
+previous_name = "&7« ᴘʀᴇᴠɪᴏᴜꜱ"
+next_name = "&7ɴᴇxᴛ »"
+
+none_info_name = "{accent}&lɴᴏ ᴛᴇᴀᴍ ʏᴇᴛ"
+none_info_lore = """
+&7Start one with
+&f/pteams create <name>
+
+&7or accept an invite below."""
+invite_entry_name = "{color}&l{team}"
+invite_entry_lore = """
+&7Invited by &f{player}
+&7Members &8» &f{count}&7/&f{max}
+
+&a» Left-click &7to join
+&c» Right-click &7to decline"""
+no_invites_name = "&7No invites"
+no_invites_lore = "&8Invites from teams show up here."
+
+promote_name = "&a&lᴘʀᴏᴍᴏᴛᴇ"
+promote_lore = "&7Make &f{player} &7an officer."
+demote_name = "&e&lᴅᴇᴍᴏᴛᴇ"
+demote_lore = "&7Make &f{player} &7a member again."
+kick_name = "&c&lᴋɪᴄᴋ"
+kick_lore = "&7Remove &f{player} &7from the team."
+transfer_name = "&6&lᴍᴀᴋᴇ ʟᴇᴀᴅᴇʀ"
+transfer_lore = """
+&7Hand the team to &f{player}&7.
+&7You become an officer."""
+
+confirm_name = "&a&lᴄᴏɴꜰɪʀᴍ"
+cancel_name = "&c&lᴄᴀɴᴄᴇʟ"
+confirm_kick = "&7Kick &f{player}&7?"
+confirm_transfer = "&7Make &f{player} &7the leader?"
+confirm_leave = "&7Leave {color}{team}&7?"
+confirm_disband = "&7Disband {color}{team} &7for everyone?"
+
+invite_player_name = "&f{player}"
+invite_player_lore = "{accent}» Click to invite"
+no_players_name = "&7Nobody to invite"
+no_players_lore = "&8Every online player is in a team or invited."
+
+color_option_name = "{color}&l{color_name}"
+color_option_lore = "{accent}» Click to choose"
+color_option_current = "&a✔ Current colour"
+
+# Item ids for the menus. {dye} becomes the team colour's dye, such as light_blue.
+[items]
+filler = "black_stained_glass_pane"
+info = "{dye}_banner"
+empty_slot = "light_gray_stained_glass_pane"
+home = "red_bed"
+friendly_fire_on = "diamond_sword"
+friendly_fire_off = "wooden_sword"
+chat_on = "writable_book"
+chat_off = "book"
+invite = "emerald"
+color = "{dye}_dye"
+leave = "oak_door"
+disband = "tnt"
+close = "barrier"
+back = "arrow"
+previous = "arrow"
+next = "arrow"
+none_info = "oak_sign"
+invite_entry = "{dye}_banner"
+no_invites = "paper"
+promote = "lime_dye"
+demote = "orange_dye"
+kick = "iron_axe"
+transfer = "golden_helmet"
+confirm = "lime_concrete"
+cancel = "red_concrete"
+no_players = "paper"
+color_option = "{dye}_wool"

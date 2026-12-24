@@ -1,0 +1,26 @@
+[package]
+name = "pteams"
+version = "1.0.0"
+edition = "2024"
+description = "Teams for Pumpkin 26.4 with a chest menu: members, roles, team home, team chat and friendly fire"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pinned to the 0.3.0+26.4-26.70 release (plugin API 0.2.0), the same as the RTP plugin. Newer
+# servers accept older plugin APIs, but not the other way round, so do not move this ahead of the
+# server you run.
+pumpkin-plugin-api = { git = "https://github.com/Pumpkin-MC/Pumpkin", rev = "6f6321a824462476d958f854b29c11bf005e6993" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+tracing = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
